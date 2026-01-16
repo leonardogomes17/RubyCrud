@@ -1,0 +1,111 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h4 class="mb-0"><%= @patient ? 'Edit Patient' : 'New Patient' %></h4>
+      </div>
+      <div class="card-body">
+        <form action="/patients" method="post">
+          <% if @patient %>
+            <input type="hidden" name="patientId" value="<%= @patient['patientId'] %>">
+          <% else %>
+             <input type="hidden" name="patientId" value="0">
+          <% end %>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" name="name" value="<%= @patient['name'] if @patient %>" required>
+            </div>
+            <div class="col-md-6">
+              <label for="surName" class="form-label">Surname</label>
+              <input type="text" class="form-control" id="surName" name="surName" value="<%= @patient['surName'] if @patient %>">
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label for="cpf" class="form-label">CPF</label>
+              <input type="text" class="form-control" id="cpf" name="cpf" value="<%= @patient['cpf'] if @patient %>">
+            </div>
+            <div class="col-md-4">
+                <label for="rg" class="form-label">RG</label>
+                <input type="text" class="form-control" id="rg" name="rg" value="<%= @patient['rg'] if @patient %>">
+            </div>
+             <div class="col-md-4">
+                <label for="ufRg" class="form-label">UF RG</label>
+                <input type="text" class="form-control" id="ufRg" name="ufRg" maxlength="2" value="<%= @patient['ufRg'] if @patient %>">
+            </div>
+          </div>
+
+           <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="email" value="<%= @patient['email'] if @patient %>">
+            </div>
+            <div class="col-md-6">
+              <label for="dateBirth" class="form-label">Date of Birth</label>
+              <!-- Determine format for date input (YYYY-MM-DD) -->
+              <% dob = @patient && @patient['dateBirth'] ? DateTime.parse(@patient['dateBirth']).strftime('%Y-%m-%d') : '' rescue '' %>
+              <input type="date" class="form-control" id="dateBirth" name="dateBirth" value="<%= dob %>">
+            </div>
+          </div>
+
+           <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Phone</label>
+              <input type="text" class="form-control" id="phone" name="phone" value="<%= @patient['phone'] if @patient %>">
+            </div>
+            <div class="col-md-6">
+              <label for="cellphone" class="form-label">Cellphone</label>
+              <input type="text" class="form-control" id="cellphone" name="cellphone" value="<%= @patient['cellphone'] if @patient %>">
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+             <div class="col-md-6">
+                <label for="gender" class="form-label">Gender</label>
+                <select class="form-select" id="gender" name="gender">
+                    <% current_gender = @patient ? @patient['gender'] : '' %>
+                    <option value="" disabled <%= 'selected' if current_gender.to_s.empty? %>>Select Gender</option>
+                    <option value="M" <%= 'selected' if current_gender == 'M' %>>Male</option>
+                    <option value="F" <%= 'selected' if current_gender == 'F' %>>Female</option>
+                    <option value="O" <%= 'selected' if current_gender == 'O' %>>Other</option>
+                </select>
+             </div>
+             <div class="col-md-6">
+                <label for="agreementId" class="form-label">Agreement</label>
+                <select class="form-select" id="agreementId" name="agreementId">
+                    <option value="" disabled <%= 'selected' unless @patient && @patient['agreementId'] %>>Select Agreement</option>
+                    <% if @agreements %>
+                        <% @agreements.each do |agreement| %>
+                            <option value="<%= agreement['agreementId'] %>" <%= 'selected' if @patient && @patient['agreementId'] == agreement['agreementId'] %>>
+                                <%= agreement['agreementName'] || "Agreement #{agreement['agreementId']}" %>
+                            </option>
+                        <% end %>
+                    <% end %>
+                </select>
+             </div>
+          </div>
+
+          <div class="row mb-3">
+             <div class="col-md-6">
+                 <label for="cardNumber" class="form-label">Card Number</label>
+                 <input type="text" class="form-control" id="cardNumber" name="cardNumber" value="<%= @patient['cardNumber'] if @patient %>">
+             </div>
+             <div class="col-md-6">
+                  <label for="cardValidate" class="form-label">Card Validate</label>
+                  <% card_val = @patient && @patient['cardValidate'] ? DateTime.parse(@patient['cardValidate']).strftime('%Y-%m-%d') : '' rescue '' %>
+                  <input type="date" class="form-control" id="cardValidate" name="cardValidate" value="<%= card_val %>">
+             </div>
+          </div>
+
+          <div class="text-end">
+            <a href="/" class="btn btn-secondary me-2">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Patient</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

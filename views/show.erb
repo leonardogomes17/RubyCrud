@@ -1,0 +1,62 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Patient Details</h4>
+        <a href="/" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-arrow-left"></i> Back</a>
+      </div>
+      <div class="card-body">
+         <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-muted">Full Name</div>
+            <div class="col-md-9 fs-5"><%= @patient['name'] %> <%= @patient['surName'] %></div>
+         </div>
+         <hr>
+         <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-muted">Documents</div>
+            <div class="col-md-9">
+                <div><span class="badgex bg-secondaryx text-dark">CPF:</span> <%= @patient['cpf'] %></div>
+                <div><span class="badgex bg-secondaryx text-dark">RG:</span> <%= @patient['rg'] %> / <%= @patient['ufRg'] %></div>
+            </div>
+         </div>
+          <hr>
+         <div class="row mb-3">
+            <div class="col-md-3 fw-bold text-muted">Contact</div>
+            <div class="col-md-9">
+                <div><i class="fa-regular fa-envelope me-2"></i> <%= @patient['email'] %></div>
+                <div><i class="fa-solid fa-phone me-2"></i> <%= @patient['phone'] %></div>
+                <div><i class="fa-solid fa-mobile-screen me-2"></i> <%= @patient['cellphone'] %></div>
+            </div>
+         </div>
+         <hr>
+         <div class="row mb-3">
+             <div class="col-md-3 fw-bold text-muted">Personal Info</div>
+             <div class="col-md-9">
+                 <div class="row">
+                     <div class="col-md-6">
+                        <% dob = @patient['dateBirth'] ? DateTime.parse(@patient['dateBirth']).strftime('%d/%m/%Y') : '-' rescue '-' %>
+                        <strong>DOB:</strong> <%= dob %>
+                     </div>
+                     <div class="col-md-6">
+                         <strong>Gender:</strong> <%= @patient['gender'] %>
+                     </div>
+                 </div>
+             </div>
+         </div>
+         <hr>
+         <div class="row mb-3">
+             <div class="col-md-3 fw-bold text-muted">Agreement</div>
+             <div class="col-md-9">
+                 <div><strong>ID:</strong> <%= @patient['agreementId'] %></div>
+                  <div><strong>Card:</strong> <%= @patient['cardNumber'] %></div>
+                  <% card_val = @patient['cardValidate'] ? DateTime.parse(@patient['cardValidate']).strftime('%d/%m/%Y') : '-' rescue '-' %>
+                  <div><strong>Valid Thru:</strong> <%= card_val %></div>
+             </div>
+         </div>
+
+         <div class="text-end mt-4">
+            <a href="/patients/<%= @patient['patientId'] %>/edit" class="btn btn-primary"><i class="fa-solid fa-edit"></i> Edit</a>
+         </div>
+      </div>
+    </div>
+  </div>
+</div>
